@@ -82,7 +82,7 @@ func (cmd *AdminAliasesAddCmd) Run(sp *ServiceProvider, fp *FormatterProvider, g
 		}
 	}
 
-	if err := adminClient.AddAlias(ctx, user.AccountID, cmd.Aliases); err != nil {
+	if err := adminClient.AddAlias(ctx, user.AccountID, user.ZUID, cmd.Aliases); err != nil {
 		return &output.CLIError{
 			Message:  fmt.Sprintf("Failed to add aliases: %v", err),
 			ExitCode: output.ExitAPIError,
@@ -131,7 +131,7 @@ func (cmd *AdminAliasesRemoveCmd) Run(sp *ServiceProvider, fp *FormatterProvider
 		}
 	}
 
-	if err := adminClient.RemoveAlias(ctx, user.AccountID, cmd.Aliases); err != nil {
+	if err := adminClient.RemoveAlias(ctx, user.AccountID, user.ZUID, cmd.Aliases); err != nil {
 		return &output.CLIError{
 			Message:  fmt.Sprintf("Failed to remove aliases: %v", err),
 			ExitCode: output.ExitAPIError,

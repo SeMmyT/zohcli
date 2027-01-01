@@ -577,10 +577,11 @@ func (ac *AdminClient) RemoveGroupMembers(ctx context.Context, zgid int64, membe
 }
 
 // AddAlias adds email aliases to a user account
-func (ac *AdminClient) AddAlias(ctx context.Context, accountID string, aliases []string) error {
+func (ac *AdminClient) AddAlias(ctx context.Context, accountID string, zuid int64, aliases []string) error {
 	path := fmt.Sprintf("/api/organization/%d/accounts/%s", ac.zoid, accountID)
 
 	req := AliasRequest{
+		ZUID:       zuid,
 		Mode:       "addEmailAlias",
 		EmailAlias: aliases,
 	}
@@ -604,10 +605,11 @@ func (ac *AdminClient) AddAlias(ctx context.Context, accountID string, aliases [
 }
 
 // RemoveAlias removes email aliases from a user account
-func (ac *AdminClient) RemoveAlias(ctx context.Context, accountID string, aliases []string) error {
+func (ac *AdminClient) RemoveAlias(ctx context.Context, accountID string, zuid int64, aliases []string) error {
 	path := fmt.Sprintf("/api/organization/%d/accounts/%s", ac.zoid, accountID)
 
 	req := AliasRequest{
+		ZUID:       zuid,
 		Mode:       "removeEmailAlias",
 		EmailAlias: aliases,
 	}
