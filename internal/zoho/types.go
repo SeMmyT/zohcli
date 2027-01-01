@@ -334,6 +334,7 @@ type SMTPLogResponse struct {
 
 // AliasRequest is the request body for adding/removing email aliases
 type AliasRequest struct {
+	ZUID       int64    `json:"zuid"`
 	Mode       string   `json:"mode"`       // "addEmailAlias" or "removeEmailAlias"
 	EmailAlias []string `json:"emailAlias"`
 }
